@@ -1,8 +1,8 @@
 import type { CSSProperties } from 'react';
 import Styles from '../../css/css_components/embers.module.css';
 
-const SPARK_COUNT = 24;
-const BOKEH_COUNT = 7;
+const SPARK_COUNT = 18;
+const BOKEH_COUNT = 5;
 
 // Pseudoaleatório determinístico: o HTML do servidor bate com o do cliente
 const rand = (i: number, n: number) => ((Math.sin(i * 12.9898 + n * 78.233) * 43758.5453) % 1 + 1) % 1;
@@ -44,7 +44,7 @@ const EMBERS: Ember[] = [
  * Brasas subindo do pé do hero. Cada brasa tem 3 camadas de animação:
  * subida (com deriva lateral), balanço de turbulência e cintilação com
  * resfriamento de cor (branco-amarelo → laranja → vermelho → apaga).
- * Só transform/opacity/filter — sem JS por quadro.
+ * Só transform/opacity (compositor) — sem filter e sem JS por quadro.
  */
 export function Embers() {
     return (
