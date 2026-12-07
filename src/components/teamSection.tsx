@@ -162,7 +162,7 @@ export function TeamSection() {
     }, []);
 
     return (
-        <section>
+        <section id="team">
             <div
                 className={Styles.teamSection}
                 onMouseEnter={() => setIsPaused(true)}
@@ -220,9 +220,18 @@ type ProfileCardProps = {
     instagramUrl: string;
 }
 
+// Luz laranja que acompanha o mouse: só atualiza variáveis CSS, sem re-render
+function handleSpotlight(e: React.MouseEvent<HTMLDivElement>) {
+    const bg = e.currentTarget.firstElementChild as HTMLElement | null;
+    if (!bg) return;
+    const rect = bg.getBoundingClientRect();
+    bg.style.setProperty('--mx', `${e.clientX - rect.left}px`);
+    bg.style.setProperty('--my', `${e.clientY - rect.top}px`);
+}
+
 export function ProfileCard({ name, role, imageSrc, linkedinUrl, instagramUrl }: ProfileCardProps) {
     return (
-        <div className={Styles.card_wrapper}>
+        <div className={Styles.card_wrapper} onMouseMove={handleSpotlight}>
             <div className={Styles.card_bg} />
             <div className={Styles.card_content}>
                 <div className={Styles.image_container}>
@@ -231,12 +240,12 @@ export function ProfileCard({ name, role, imageSrc, linkedinUrl, instagramUrl }:
                 <h2 className={Styles.h2}>{name}</h2>
                 <p className={Styles.p}>{role}</p>
                 <div className={Styles.media}>
-                    <a href={linkedinUrl} target="_blank" rel="noopener noreferrer">
-                        <button className={Styles.button}><Image src="/Linkedin.svg" alt="Linkedin" width="31" height="30" /></button>
+                    <a href={linkedinUrl} target="_blank" rel="noopener noreferrer" className={Styles.button} aria-label={`LinkedIn de ${name}`}>
+                        <Image src="/Linkedin.svg" alt="" width="31" height="30" />
                     </a>
                     {instagramUrl && (
-                        <a href={instagramUrl} target="_blank" rel="noopener noreferrer">
-                            <button className={Styles.button}><Image src="/Instagram.svg" alt="Instagram" width="31" height="30" /></button>
+                        <a href={instagramUrl} target="_blank" rel="noopener noreferrer" className={Styles.button} aria-label={`Instagram de ${name}`}>
+                            <Image src="/Instagram.svg" alt="" width="31" height="30" />
                         </a>
                     )}
                 </div>

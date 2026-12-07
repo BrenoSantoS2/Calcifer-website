@@ -81,6 +81,13 @@
     }
 }
 
+/* Tablet: o fantasma ficava por cima do texto */
+@media (max-width: 1024px) {
+    .image {
+        opacity: 0.18;
+    }
+}
+
 @media (max-width: 768px) {
     .contactSection {
         min-height: 50svh;

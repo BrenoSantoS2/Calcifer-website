@@ -178,12 +178,9 @@
     white-space: nowrap;
 }
 
-.desktop_only_link {
-    display: inline-block;
-}
-
-.mobile_only_link {
-    display: none;
+.info_link {
+    align-self: flex-start;
+    margin-top: 8px;
 }
 
 .project_link:hover {
@@ -284,7 +281,12 @@
         padding-bottom: 100px;
     }
     .text_white {
-        display: none;
+        font-size: 14px;
+        line-height: 1.5;
+        display: -webkit-box;
+        -webkit-line-clamp: 5;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
     }
     .game_container {
         padding-inline: 24px; /* Forçando padding fixo em mobile */
@@ -307,17 +309,116 @@
         font-size: 11px; /* Tags menores */
         padding: 4px 10px;
     }
-    
-    .desktop_only_link {
-        display: none; /* Esconde o botão do meio dos controles */
-    }
-    
-    .mobile_only_link {
-        display: inline-block; /* Mostra o botão abaixo das tags */
-        margin-top: 10px;
+
+    .info_link {
+        margin-top: 4px;
     }
 
     .game_info {
         gap: 12px; /* Menos espaço entre os elementos */
+    }
+}
+
+/* ===== Efeitos ===== */
+
+/* Passada de luz laranja quando o slide troca */
+.light_sweep {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background: linear-gradient(
+        100deg,
+        transparent 30%,
+        rgba(238, 158, 63, 0.0) 38%,
+        rgba(255, 190, 110, 0.35) 50%,
+        rgba(238, 158, 63, 0.0) 62%,
+        transparent 70%
+    );
+    background-size: 250% 100%;
+    mix-blend-mode: screen;
+    animation: sweep 1100ms var(--ease-premium) forwards;
+}
+
+@keyframes sweep {
+    from { background-position: 100% 0; opacity: 1; }
+    to { background-position: -50% 0; opacity: 0; }
+}
+
+/* Glitch curto no logo do jogo ao entrar (mesma linguagem do logo do menu) */
+.logo_container {
+    position: relative;
+    isolation: isolate;
+    animation: logo_glitch 520ms steps(1, end);
+}
+
+@keyframes logo_glitch {
+    0%   { transform: translate(0, 0); filter: drop-shadow(-3px 0 rgba(255, 80, 60, 0.8)) drop-shadow(3px 0 rgba(80, 200, 255, 0.8)); clip-path: inset(10% 0 55% 0); }
+    15%  { transform: translate(-4px, 1px); clip-path: inset(60% 0 8% 0); }
+    30%  { transform: translate(3px, -1px); clip-path: inset(25% 0 40% 0); }
+    45%  { transform: translate(-2px, 0); filter: drop-shadow(-2px 0 rgba(255, 80, 60, 0.6)) drop-shadow(2px 0 rgba(80, 200, 255, 0.6)); clip-path: inset(0 0 0 0); }
+    60%  { transform: translate(1px, 0); filter: none; }
+    100% { transform: none; filter: none; clip-path: none; }
+}
+
+/* Brilho branco pulsando atrás do título do Samaruk */
+.logo_glow::before {
+    content: '';
+    position: absolute;
+    inset: -30% -15%;
+    z-index: -1;
+    pointer-events: none;
+    background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.38) 0%, rgba(230, 220, 255, 0.12) 40%, transparent 70%);
+    filter: blur(14px);
+    animation: ember_glow 3.2s ease-in-out infinite;
+}
+
+.logo_glow .project_logo_image {
+    filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.45));
+}
+
+@keyframes ember_glow {
+    0%, 100% { opacity: 0.55; transform: scale(0.96); }
+    50% { opacity: 1; transform: scale(1.04); }
+}
+
+/* Reflexo de luz no botão "Ver Projeto" + sombra laranja no hover */
+.project_link {
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 0 0 rgba(238, 158, 63, 0);
+}
+
+.project_link::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -75%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.65), transparent);
+    transform: skewX(-25deg);
+    animation: button_shine 3.5s ease-in-out infinite;
+    animation-delay: 1s;
+}
+
+@keyframes button_shine {
+    0% { left: -75%; }
+    30%, 100% { left: 130%; }
+}
+
+.project_link:hover,
+.project_link:focus-visible {
+    box-shadow: 0 0 24px 2px rgba(238, 158, 63, 0.6), 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .light_sweep,
+    .project_link::after,
+    .logo_glow::before {
+        animation: none;
+    }
+    .logo_container {
+        animation: none;
     }
 }

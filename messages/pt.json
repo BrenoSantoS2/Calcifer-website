@@ -10,7 +10,8 @@
     "logoAlt": "Calcifire Studios logo",
     "openMenu": "Abrir menu",
     "closeMenu": "Fechar menu",
-    "selectLanguage": "Selecionar idioma"
+    "selectLanguage": "Selecionar idioma",
+    "team": "Time"
   },
   "hero": {
     "title": "Liberando criatividade e paixão em cada projeto",
@@ -19,12 +20,17 @@
   "about": {
     "kicker": "Sobre Nós",
     "title": "Criando jogos que inspiram e entretêm",
-    "body": "A Calcifire Studios é um estúdio de jogos fundado por estudantes universitários com a missão de criar jogos cativantes e inovadores que trazem alegria aos jogadores de todo o mundo. Acreditamos no poder dos jogos para inspirar e entreter, e estamos dedicados a entregar experiências únicas e imersivas."
+    "body": "A Calcifire Studios é um estúdio de jogos fundado por estudantes universitários com a missão de criar jogos cativantes e inovadores que trazem alegria aos jogadores de todo o mundo. Acreditamos no poder dos jogos para inspirar e entreter, e estamos dedicados a entregar experiências únicas e imersivas.",
+    "statProjects": "projetos",
+    "statTeam": "pessoas no time",
+    "statReleased": "jogo publicado",
+    "galleryLabel": "Nossos jogos",
+    "galleryCta": "Ver jogos"
   },
   "project": {
     "title1": "Fome",
     "body1": "Vencedor da HUG JAM 3, 'Fome' te mergulha nas noites frias e implacáveis de São Paulo. Na pele de alguém que vive nas ruas, sua missão é simples, porém brutal: sobreviver.",
-    "title2": "Project Samaruk",
+    "title2": "Samaruk",
     "body2": "Descubra os segredos de uma mente presa em um coma psicogênico. Aqui você é o Guerreiro da consciência navegando pelo subconsciente para confrontar Criaturas Sombrias e superar traumas do passado.",
     "title3": "Falling in Abyss",
     "body3": "Falling in Abyss traz o Inferno de Dante à vida de uma forma nunca vista antes, mergulhando o jogador em reflexões profundas, batalhas épicas e paisagens de tirar o fôlego ao lado de seu personagem, onde as decisões influenciarão diretamente seu destino.",

@@ -1,10 +1,11 @@
 .about_section {
     background-color: rgb(255, 255, 255);
     display: flex;
-    min-height: 70svh;
-    padding: 64px 0;
+    flex-direction: column;
+    padding: 96px 0;
     justify-content: center;
     align-items: center;
+    gap: 64px;
     box-sizing: border-box;
 }
 
@@ -49,10 +50,99 @@
     gap: 16px;
 }
 
+.text_column {
+    display: flex;
+    flex-direction: column;
+    gap: 32px;
+    max-width: 450px;
+}
+
 .text_position {
     position: relative;
     top: 10px;
     max-width: 450px;
+}
+
+/* Números do estúdio */
+.stats {
+    display: flex;
+    gap: 40px;
+    margin: 0;
+    padding-top: 24px;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}
+
+.stat {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+}
+
+.stat_value {
+    font-family: Inter;
+    font-size: 40px;
+    font-weight: 700;
+    line-height: 1;
+    color: var(--Primary-Color, #EE9E3F);
+}
+
+.stat_label {
+    margin: 0;
+    font-family: Inter;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: #555;
+}
+
+/* Mosaico com a arte dos jogos */
+.gallery {
+    width: 100%;
+    max-width: var(--container-max);
+    padding-inline: var(--container-padding);
+    box-sizing: border-box;
+    display: grid;
+    grid-template-columns: 2fr 1fr;
+    grid-template-rows: repeat(2, 200px);
+    gap: 16px;
+}
+
+.tile {
+    position: relative;
+    overflow: hidden;
+    display: block;
+    background: #111;
+}
+
+.tile_main {
+    grid-row: span 2;
+}
+
+.tile_image {
+    object-fit: cover;
+    transition: transform 600ms var(--ease-premium), filter 600ms var(--ease-premium);
+    filter: saturate(0.85);
+}
+
+.tile:hover .tile_image,
+.tile:focus-visible .tile_image {
+    transform: scale(1.04);
+    filter: saturate(1.1);
+}
+
+.tile_caption {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: 40px 20px 16px;
+    background: linear-gradient(to top, rgba(0, 0, 0, 0.75), transparent);
+    color: #fff;
+    font-family: Inter;
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
 }
 
 @media (max-width: 1000px) {
@@ -65,13 +155,45 @@
         max-width: 100%;
         padding: 0;
     }
+
+    .text_column {
+        max-width: 100%;
+    }
 }
 
 /* Telas pequenas (celulares e tablets) */
 @media (max-width: 768px) {
     .about_section {
-        padding: 48px 0;
-        min-height: 60svh;
+        padding: 56px 0;
+        gap: 40px;
+    }
+
+    .stats {
+        gap: 24px;
+    }
+
+    .stat_value {
+        font-size: 32px;
+    }
+
+    .stat_label {
+        font-size: 11px;
+    }
+
+    .gallery {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: 200px 120px;
+        gap: 8px;
+    }
+
+    .tile_main {
+        grid-row: auto;
+        grid-column: span 2;
+    }
+
+    .tile_caption {
+        padding: 24px 12px 10px;
+        font-size: 11px;
     }
 
     .text_layout {

@@ -18,7 +18,7 @@
     display: flex;
     justify-content: flex-start;
     gap: 48px; /* Ajustado para compensar o novo tamanho dos cards */
-    align-items: flex-end; /* Alinha os cards pela base para o overlap funcionar bem */
+    align-items: stretch; /* Cards com a mesma altura, mesmo quando nome/cargo quebram linha */
     align-self: stretch;
     overflow-x: auto;
     scroll-behavior: smooth;
@@ -72,6 +72,8 @@
     scroll-snap-align: start;
     transition: transform 400ms var(--ease-premium);
     margin-top: 60px; /* Compensa o overlap da imagem */
+    display: flex;
+    flex-direction: column;
 }
 
 .card_bg {
@@ -83,7 +85,23 @@
     background: #ffffff;
     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
     z-index: 1;
-    transition: background 400ms ease;
+    overflow: hidden;
+    transition: background 400ms ease, box-shadow 400ms ease;
+}
+
+/* Spotlight laranja seguindo o mouse */
+.card_bg::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(220px circle at var(--mx, 50%) var(--my, 50%), rgba(238, 158, 63, 0.28), transparent 70%);
+    transition: opacity 300ms ease;
+}
+
+.card_wrapper:hover .card_bg::after {
+    opacity: 1;
 }
 
 .card_wrapper::before {
@@ -101,6 +119,7 @@
     position: relative;
     z-index: 2;
     padding: 0 24px 32px 24px;
+    flex: 1;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -137,7 +156,7 @@
 
 .card_wrapper:hover .card_bg {
     background: #fdfdfd;
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15), 0 0 0 2px rgba(238, 158, 63, 0.55), 0 0 32px rgba(255, 140, 50, 0.35);
 }
 
 .h2 {
@@ -200,8 +219,37 @@
 }
 
 .button {
+    display: inline-flex;
     background-color: transparent;
     border: none;
+    transition: transform 200ms var(--ease-premium);
+}
+
+.button:hover,
+.button:focus-visible {
+    transform: translateY(-2px);
+}
+
+/* Em telas largas os 5 cards cabem lado a lado, sem carrossel */
+@media (min-width: 1400px) {
+    .cards {
+        justify-content: safe center;
+        gap: 24px;
+    }
+    .card_wrapper {
+        width: 236px;
+    }
+    .card_content {
+        padding-inline: 16px;
+    }
+    .h2 {
+        font-size: 20px;
+        white-space: nowrap;
+    }
+}
+
+.media {
+    margin-top: auto;
 }
 
 .dots {

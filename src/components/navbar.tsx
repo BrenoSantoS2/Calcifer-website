@@ -10,6 +10,14 @@ import Styles from "../css/css_components/navbar.module.css";
 
 const HIDE_THRESHOLD = 80;
 
+// Mesma ordem das seções na página
+const NAV_LINKS = [
+    { href: "#about", key: "about" },
+    { href: "#games", key: "games" },
+    { href: "#team", key: "team" },
+    { href: "#contact", key: "contact" },
+] as const;
+
 export function NavBar() {
     const t = useTranslations("nav");
     const pathname = usePathname();
@@ -63,13 +71,13 @@ export function NavBar() {
                 <div className={Styles.navbar_inner}>
                     <div className={Styles.logo}>
                         <GlitchLogo>
-                            <Image src="/CalcifireLogo.svg" alt={t("logoAlt")} width="204" height="63"/>
+                            <Image src="/CalcifireLogo.svg" alt={t("logoAlt")} width="204" height="63" priority/>
                         </GlitchLogo>
                     </div>
                     <div className={Styles.navbar_anchors}>
-                        <a href="#games" className={Styles.anchor}>{t("games")}</a>
-                        <a href="#about" className={Styles.anchor}>{t("about")}</a>
-                        <a href="#contact" className={Styles.anchor}>{t("contact")}</a>
+                        {NAV_LINKS.map((link) => (
+                            <a key={link.href} href={link.href} className={Styles.anchor}>{t(link.key)}</a>
+                        ))}
                         <LanguageSwitcher />
                     </div>
                 </div>
@@ -92,15 +100,11 @@ export function NavBar() {
                     <div className={Styles.backdrop} onClick={() => setIsMobileMenuOpen(false)} />
                     <div className={Styles.mobile_panel} role="dialog" aria-modal="true">
                         <ul className={Styles.mobile_links}>
-                            <li>
-                                <a href="#games" className={Styles.mobile_link} onClick={() => setIsMobileMenuOpen(false)}>{t("games")}</a>
-                            </li>
-                            <li>
-                                <a href="#about" className={Styles.mobile_link} onClick={() => setIsMobileMenuOpen(false)}>{t("about")}</a>
-                            </li>
-                            <li>
-                                <a href="#contact" className={Styles.mobile_link} onClick={() => setIsMobileMenuOpen(false)}>{t("contact")}</a>
-                            </li>
+                            {NAV_LINKS.map((link) => (
+                                <li key={link.href}>
+                                    <a href={link.href} className={Styles.mobile_link} onClick={() => setIsMobileMenuOpen(false)}>{t(link.key)}</a>
+                                </li>
+                            ))}
                         </ul>
                         <div className={Styles.mobile_switcher}>
                             <LanguageSwitcher variant="mobile" />

@@ -8,7 +8,7 @@ export function HeroVideoParallax({ wrapperClassName }: { wrapperClassName: stri
 
   return (
     <div className={wrapperClassName} style={{ transform: `translate3d(0, ${offsetY}px, 0)` }}>
-      <video autoPlay muted loop playsInline className={Styles.video_background}>
+      <video autoPlay muted loop playsInline preload="auto" poster="/videos/heroSamaruk.jpg" className={Styles.video_background}>
         <source src="/videos/heroSamaruk.mp4" type="video/mp4" />
       </video>
     </div>

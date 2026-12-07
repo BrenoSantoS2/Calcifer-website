@@ -10,7 +10,8 @@
     "logoAlt": "Logo de Calcifire Studios",
     "openMenu": "Abrir menú",
     "closeMenu": "Cerrar menú",
-    "selectLanguage": "Seleccionar idioma"
+    "selectLanguage": "Seleccionar idioma",
+    "team": "Equipo"
   },
   "hero": {
     "title": "Liberando creatividad y pasión en cada proyecto",
@@ -19,12 +20,17 @@
   "about": {
     "kicker": "Acerca de Nosotros",
     "title": "Creando juegos que inspiran y entretienen",
-    "body": "Calcifire Studios es un estudio de videojuegos fundado por estudiantes universitarios con la misión de crear juegos cautivadores e innovadores que aporten alegría a jugadores de todo el mundo. Creemos en el poder de los juegos para inspirar y entretener, y estamos dedicados a ofrecer experiencias únicas e inmersivas."
+    "body": "Calcifire Studios es un estudio de videojuegos fundado por estudiantes universitarios con la misión de crear juegos cautivadores e innovadores que aporten alegría a jugadores de todo el mundo. Creemos en el poder de los juegos para inspirar y entretener, y estamos dedicados a ofrecer experiencias únicas e inmersivas.",
+    "statProjects": "proyectos",
+    "statTeam": "personas en el equipo",
+    "statReleased": "juego publicado",
+    "galleryLabel": "Nuestros juegos",
+    "galleryCta": "Ver juegos"
   },
   "project": {
     "title1": "Hambre",
     "body1": "Ganador de HUG JAM 3, 'Hambre' te sumerge en las noches frías e implacables de São Paulo. En la piel de alguien que vive en la calle, tu misión es simple pero brutal: sobrevivir.",
-    "title2": "Project Samaruk",
+    "title2": "Samaruk",
     "body2": "Descubre los secretos de una mente atrapada en un coma psicogénico. Aquí eres el Guerrero de la conciencia que navega por el subconsciente para confrontar Criaturas Sombrías e superar los traumas do passado.",
     "title3": "Falling in Abyss",
     "body3": "Falling in Abyss trae el Infierno de Dante a la vida de una manera nunca antes vista, sumergiendo al jugador en reflexiones profundas, batallas épicas y paisajes impresionantes junto a su personaje, donde las decisiones influirán directamente en su destino.",
