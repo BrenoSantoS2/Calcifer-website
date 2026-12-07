@@ -20,7 +20,7 @@ export async function ContactSection() {
                         <Image src="/Email.svg" alt={t("email")} width="30" height="23"/>
                         <h2>{t("email")}</h2>
                     </div>
-                    <p>calcifer.studios.ofc@gmail.com</p>
+                    <p>breno.santos.ismart@gmail.com</p>
                 </div>
 
                 <div className={Styles.contact}>

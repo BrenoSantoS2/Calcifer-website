@@ -8,8 +8,19 @@ import Styles from '../css/css_components/projectSection.module.css';
 
 const GAMES = [
     {
+        id: "project-samaruk",
+        videoSrc: "/videos/samarukBg.mp4",
+        image: "/samaruk.png",
+        titleKey: "title2",
+        logoAsset: "/samarukTitle.png",
+        logoType: "image",
+        tagsKeys: ["tagInDevelopment","tagAction"],
+        bodyKey: "body2",
+        link: "https://calcifirestudios.itch.io/samaruk"
+    },
+    {
         id: "fome",
-        videoWebm: "/videos/fomeBg.webm",
+        videoSrc: "/videos/fomeBg.webm",
         image: "/Phanthom.png", // Usando Phanthom como placeholder já que existe na raiz
         titleKey: "title1",
         logoAsset: "/fome.gif", // Exemplo de vídeo como logo (mesmo do bg para teste)
@@ -19,17 +30,8 @@ const GAMES = [
         link: "https://yuri7th.itch.io/fome" // Link opcional
     },
     {
-        id: "project-samaruk",
-        videoWebm: "", // Removido o vídeo conforme solicitado
-        image: "/samaruk.png", 
-        titleKey: "title2", 
-        tagsKeys: ["tagInDevelopment","tagAction"],
-        bodyKey: "body2",
-        link: "" // Sem link
-    },
-    {
         id: "falling-in-abyss",
-        videoWebm: "", // Ajustado para o nome real com CamelCase
+        videoSrc: "",
         image: "/Phanthom.png",
         titleKey: "title3",
         tagsKeys: ["tagBacklog","tagMetroidvania"],
@@ -65,7 +67,7 @@ export function ProjectSection() {
                                 key={game.id} 
                                 className={`${Styles.asset_layer} ${isActive ? Styles.asset_active : ''}`}
                             >
-                                {game.videoWebm ? (
+                                {game.videoSrc ? (
                                     <video 
                                         autoPlay 
                                         muted 
@@ -74,7 +76,10 @@ export function ProjectSection() {
                                         preload="metadata"
                                         className={Styles.video_background}
                                     >
-                                        <source src={game.videoWebm} type="video/webm" />
+                                        <source
+                                            src={game.videoSrc}
+                                            type={game.videoSrc.endsWith(".mp4") ? "video/mp4" : "video/webm"}
+                                        />
                                     </video>
                                 ) : (
                                     <div 
@@ -91,7 +96,7 @@ export function ProjectSection() {
                     <div className={Styles.game} key={currentIndex}>
                         <div className={Styles.game_info}>
                             {currentGame.logoAsset ? (
-                                <div className={Styles.logo_container}>
+                                <div className={`${Styles.logo_container} ${currentGame.id === "project-samaruk" ? Styles.logo_container_wide : ""}`}>
                                     {currentGame.logoType === 'video' ? (
                                         <video 
                                             autoPlay 

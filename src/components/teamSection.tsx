@@ -13,7 +13,7 @@ const teamMembers = [
     {
         name: 'Breno Santos',
         role: 'Producer / Game Developer',
-        imageSrc: '/time/BrenoSantos.png',
+        imageSrc: '/time/BrenoSantosNova.png',
         linkedinUrl: 'https://www.linkedin.com/in/breno-santos-0843131b8/',
         instagramUrl: 'https://www.instagram.com/brenosantos_g/'
     },
@@ -39,17 +39,10 @@ const teamMembers = [
         instagramUrl: 'https://www.instagram.com/bonnie_queiroz/'
     },
     {
-        name: 'Lauro Rosa',
-        role: '2D Artist & Animator',
-        imageSrc: '/time/LauroRosa.png',
-        linkedinUrl: 'https://www.linkedin.com/in/lauro-rosa-marques/',
-        instagramUrl: ''
-    },
-    {
-        name: 'Felipe Correa',
-        role: '2D Artist & Animator',
-        imageSrc: '/time/FelipeCorrea.png',
-        linkedinUrl: 'https://www.linkedin.com/in/lipe-correa/',
+        name: 'Enzo Jurkevicius',
+        role: 'Sound Designer',
+        imageSrc: '/time/EnzoJurkevicius.png',
+        linkedinUrl: 'https://www.linkedin.com/in/enzo-jurk/',
         instagramUrl: ''
     },
 ];

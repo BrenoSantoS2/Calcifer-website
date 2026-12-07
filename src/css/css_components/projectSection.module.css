@@ -121,6 +121,10 @@
     margin-bottom: 10px;
 }
 
+.logo_container_wide {
+    max-width: 520px;
+}
+
 .project_logo_video,
 .project_logo_image {
     width: 100%;
